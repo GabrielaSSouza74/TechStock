@@ -95,4 +95,9 @@ if encontrado is None:
 else:
     encontrado["nota"] = 8.0 #muda só a nota
     print(alunos[1]) #a lista tambem mudou
-    
+
+
+carrinho = [
+    {"item" : "Caneta", "qtd" : 3, "preco" : 2.50},
+    {"item" : "Caderno", "qtd" : 2, "preco" : 18.00},
+]
