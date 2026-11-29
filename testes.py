@@ -76,3 +76,23 @@ for aluno in alunos:
         achou = True
         break
 print("Achou?", achou)
+
+
+alunos = [
+    {"matricula" : 1, "nome" :"Ana", "nota" : 7.5},
+    {"matricula" : 2, "nome" :"Bruno", "nota" : 6.0},
+]
+procurada = 2
+encontrado = None
+
+for aluno in alunos:
+    if aluno["matricula"] == procurada:
+        encontrado = aluno
+        break
+
+if encontrado is None:
+    print("Matricula não encontrada")
+else:
+    encontrado["nota"] = 8.0 #muda só a nota
+    print(alunos[1]) #a lista tambem mudou
+    

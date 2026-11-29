@@ -12,7 +12,7 @@ produtos = [
     {"codigo": 102, "nome": "Teclado", "quantidade": 5, "preco": 80.00},
     {"codigo": 103, "nome": "Monitor", "quantidade": 3, "preco": 500.00},
     {"codigo": 104, "nome": "Webcam", "quantidade": 2, "preco": 120.00},
-],
+]
 
 def listar():
     if not produtos:
@@ -244,45 +244,51 @@ while opcao != "0":
             print("----------------------------------")
 
     elif opcao == "10":
-        codigo = int(input("Digite o código para busca: "))
+        codigo_busca = int(input("Digite o código do produto: "))
         encontrado = None
+
         for produto in produtos:
-            if produto["codigo"] == codigo:
+            if produto["codigo"] == codigo_busca:
                 encontrado = produto
                 break
+
         if encontrado:
             print("Produto encontrado:")
             print("Código:", encontrado["codigo"])
             print("Nome:", encontrado["nome"])
             print("Quantidade:", encontrado["quantidade"])
-            print("Preço: R$", encontrado["preco"])
+            print(f"Preço: R$ {encontrado['preco']:.2f}")
         else:
             print("Produto não encontrado.")
             
     elif opcao == "11":
-        codigo = int(input("Digite o código do produto para atualização: "))
+        codigo_busca = int(input("Código do produto: "))
         encontrado = None
+
         for produto in produtos:
-            if produto["codigo"] == codigo:
+            if produto["codigo"] == codigo_busca:
                 encontrado = produto
                 break
-        if encontrado:
-            print("O que você deseja atualizar?")
-            print("[1] Nome")
-            print("[2] Quantidade")
-            sub_opcao = input("Escolha uma opção: ")
-            if sub_opcao == "1":
-                encontrado["nome"] = input("Digite o novo nome: ")
-                print("Nome atualizado com sucesso!")
-            elif sub_opcao == "2":
-                nova_qtd = int(input("Digite a nova quantidade: "))
+
+        if encontrado is None:
+            print("Produto não encontrado.")
+        else:
+            print("1 - Alterar nome")
+            print("2 - Alterar quantidade")
+            escolha = input("Escolha: ")
+
+            if escolha == "1":
+                encontrado["nome"] = input("Novo nome: ")
+                print("Nome atualizado!")
+            elif escolha == "2":
+                nova_qtd = int(input("Nova quantidade: "))
                 if nova_qtd < 0:
-                    print("Quantidade não pode ser negativa!")
+                    print("Quantidade inválida!")
                 else:
                     encontrado["quantidade"] = nova_qtd
-                    print("Quantidade atualizada com sucesso!")
-        else:
-            print("Produto não encontrado.")
+                    print("Quantidade atualizada!")
+            else:
+                print("Opção inválida.")
             
     elif opcao == "12":
         total_estoque = 0
