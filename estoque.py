@@ -25,7 +25,12 @@ def listar():
     print("\n=====Produtos cadastrados=====")
     for indice in range(len(produtos)):
         produto = produtos[indice]
-        print(f'{indice + 1}. {produto["nome"]} - Quantidade: {produto["quantidade"]} - Preço: R$ {produto["preco"]:.2f}')
+        situacao = ""
+        if produto["quantidade"] == 0:
+            situacao = " - SEM ESTOQUE"
+        print(
+            f'{indice + 1}. {produto["nome"]} - Quantidade: {produto["quantidade"]} - Preço: R$ {produto["preco"]:.2f}{situacao}'
+        )
     print(f"Tipos de produtos: {len(produtos)}")
     
 def consultar_numero():
