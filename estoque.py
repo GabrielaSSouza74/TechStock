@@ -13,6 +13,11 @@ produtos = [
     {'nome': "Monitor", 'quantidade': 3, 'preco': 500.00},
     {'nome': "Webcam", 'quantidade': 2 }
 ]
+
+def cadastrar_produto():
+
+
+
 def listar():
     if not produtos:
         print("Nenhum produto cadastrado.")
@@ -40,6 +45,28 @@ def consultar_numero():
     print(f'Produto: {produto["nome"]}')
     print(f'Quantidade: {produto["quantidade"]}')
     print(f'Preço: R$ {produto["preco"]:.2f}')
+
+
+def buscar_produto():
+    
+
+
+def exibir_menu():
+    print()
+    print("============== MENU ==============")
+    print("[1] - Registrar entrada")
+    print("[2] - Registrar saída")
+    print("[3] - Vendas em sequência")
+    print("[4] - Ficha do produto")
+    print("[5] - Gráfico do estoque")
+    print("[6] - Inventário por prateleira")
+    print("[7] - Relatório do dia")
+    print("[10] - Buscar produto por código ")
+    print("[11] - Atualizar dados do produto ")
+    print("[12] - Relatório geral de estoque ")
+    print("[0] - Sair")
+
+
     
 
 while True:
@@ -81,19 +108,7 @@ fat_total = 0.0
 # Etapa 2: Menu Principal
 opcao = ""
 while opcao != "0":
-    print()
-    print("============== MENU ==============")
-    print("[1] - Registrar entrada")
-    print("[2] - Registrar saída")
-    print("[3] - Vendas em sequência")
-    print("[4] - Ficha do produto")
-    print("[5] - Gráfico do estoque")
-    print("[6] - Inventário por prateleira")
-    print("[7] - Relatório do dia")
-    print("[10] - Buscar produto por código ")
-    print("[11] - Atualizar dados do produto ")
-    print("[12] - Relatório geral de estoque ")
-    print("[0] - Sair")
+    exibir_menu()
     opcao = input("Escolha uma opção: ")
 
     if opcao == "1":
