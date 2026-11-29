@@ -61,3 +61,18 @@ produtos.append({"codigo": 102, "nome": "Mouse", "quantidade": 20, "preco": 45.5
 print(len(produtos))
 print(produtos[1]["nome"])
 
+alunos = [
+    {"matricula" : 1, "nome" :"Ana"},
+    {"matricula" : 2, "nome" :"Bruno"},
+    {"matricula" : 3, "nome" :"Carla"},
+]
+
+procurada = 2
+achou = False
+
+for aluno in alunos:
+    print("Olhando:" , aluno["nome"])
+    if aluno["matricula"] == procurada:
+        achou = True
+        break
+print("Achou?", achou)

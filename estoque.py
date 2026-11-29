@@ -8,30 +8,30 @@ print("   TECHSTOCK - TECHPOINT")
 print("=====================================================")
 
 produtos = [
-    {'nome': "Mouse", 'quantidade': 10, 'preco': 25.00},
-    {'nome': "Teclado", 'quantidade': 5, 'preco': 80.00},
-    {'nome': "Monitor", 'quantidade': 3, 'preco': 500.00},
-    {'nome': "Webcam", 'quantidade': 2 }
-]
-
-def cadastrar_produto():
-
-
+    {"codigo": 101, "nome": "Mouse", "quantidade": 10, "preco": 25.00},
+    {"codigo": 102, "nome": "Teclado", "quantidade": 5, "preco": 80.00},
+    {"codigo": 103, "nome": "Monitor", "quantidade": 3, "preco": 500.00},
+    {"codigo": 104, "nome": "Webcam", "quantidade": 2, "preco": 120.00},
+],
 
 def listar():
     if not produtos:
         print("Nenhum produto cadastrado.")
         return
     print("\n=====Produtos cadastrados=====")
+    baixo = 0
     for indice in range(len(produtos)):
         produto = produtos[indice]
         situacao = ""
         if produto["quantidade"] == 0:
             situacao = " - SEM ESTOQUE"
+        if produto["quantidade"] < 5:
+            baixo += 1
         print(
             f'{indice + 1}. {produto["nome"]} - Quantidade: {produto["quantidade"]} - Preço: R$ {produto["preco"]:.2f}{situacao}'
         )
     print(f"Tipos de produtos: {len(produtos)}")
+    print(f"Produtos com menos de 5 unidades: {baixo}")
     
 def consultar_numero():
     if not produtos:
@@ -50,10 +50,8 @@ def consultar_numero():
     print(f'Produto: {produto["nome"]}')
     print(f'Quantidade: {produto["quantidade"]}')
     print(f'Preço: R$ {produto["preco"]:.2f}')
-
-
-def buscar_produto():
-    
+    total = produto["quantidade"] * produto["preco"]
+    print(f"Valor total no estoque: R$ {total:.2f}")
 
 
 def exibir_menu():
@@ -118,14 +116,28 @@ while opcao != "0":
 
     if opcao == "1":
         # Etapa 3: Validação da entrada
-        while True:
-            entrada = int(input("Quantas unidades chegaram? "))
-            if entrada > 0:
-                quantidade = quantidade + entrada
-                qtd_entradas = qtd_entradas + 1
-                print("Entrada registrada. Estoque atual:", quantidade)
+        codigo = int(input("Digite o código do produto: "))
+        codigo_existe = False
+        for produto in produtos:
+            if produto["codigo"] == codigo:
+                codigo_existe = True
                 break
-            print("Erro: digite um valor maior que zero.")
+
+        if codigo_existe:
+            print("Erro: Código já cadastrado!")
+        else:
+            nome = input("Digite o nome do produto: ")
+            quantidade = int(input("Digite a quantidade em estoque: "))
+            preco = float(input("Digite o preço do produto: "))
+
+            novo_produto = {
+                "codigo": codigo,
+                "nome": nome,
+                "quantidade": quantidade,
+                "preco": preco,
+            }
+            produtos.append(novo_produto)
+            print("Produto cadastrado com sucesso!")
 
     elif opcao == "2":
         # Etapa 3: Validação da saída
