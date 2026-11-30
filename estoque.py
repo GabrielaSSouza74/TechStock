@@ -292,7 +292,7 @@ while opcao != "0":
             
     elif opcao == "12":
         total_estoque = 0
-        print("\n===== RELATÓRIO GERAL =====")
+        print("===== RELATÓRIO GERAL =====")
 
         for produto in produtos:
             subtotal = produto["quantidade"] * produto["preco"]

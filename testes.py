@@ -101,3 +101,21 @@ carrinho = [
     {"item" : "Caneta", "qtd" : 3, "preco" : 2.50},
     {"item" : "Caderno", "qtd" : 2, "preco" : 18.00},
 ]
+
+total = 0
+for compra in carrinho:
+    subtotal =  compra["qtd"] * compra["preco"]
+    total += subtotal
+    print(f"{compra['item']}: R$ {subtotal:.2F}")
+
+print(f"Total: R$ {total:.2f}")
+
+
+def saudacao():
+    print("Olá")
+    print("Bem-vindo(a) ao TechStock")
+
+print("Antes de chamar")
+saudacao()
+saudacao()
+print("Depois de chamar")
