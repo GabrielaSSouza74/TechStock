@@ -155,3 +155,12 @@ def procurar_aluno(matricula):
         return None
 print(procurar_aluno(2))
 print(procurar_aluno(9))
+
+
+def calcular():
+    total = 10
+    print("Dentro:", total)
+
+calcular()
+print("Fora", total)
+
