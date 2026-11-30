@@ -119,3 +119,39 @@ print("Antes de chamar")
 saudacao()
 saudacao()
 print("Depois de chamar")
+
+def dobro(numero):
+    resultado = numero * 2 
+    return resultado
+
+x = dobro(5)
+print(x)
+print(dobro(10) + 1)
+
+
+def soma_print(a, b):
+    print(a + b)
+
+def soma_return(a, b):
+    return a + b
+
+r1 =  soma_print(2, 3)
+r2 = soma_return(2, 3)
+print("r1 =", r1)
+print("r2 =", r2)
+
+
+alunos = [
+    {"matricula" : 1, "nome" :"Ana"},
+    {"matricula" : 2, "nome" :"Bruno"},
+    {"matricula" : 3, "nome" :"Carla"},
+]
+
+def procurar_aluno(matricula):
+    for aluno in alunos:
+        print("Olhando:", aluno["nome"])
+        if aluno ["matricula"] == matricula:
+            return aluno
+        return None
+print(procurar_aluno(2))
+print(procurar_aluno(9))

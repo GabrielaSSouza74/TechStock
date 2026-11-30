@@ -14,6 +14,38 @@ produtos = [
     {"codigo": 104, "nome": "Webcam", "quantidade": 2, "preco": 120.00},
 ]
 
+def exibir_menu():
+    print()
+    print("============== MENU ==============")
+    print("[1] - Registrar entrada")
+    print("[2] - Registrar saída")
+    print("[3] - Vendas em sequência")
+    print("[4] - Ficha do produto")
+    print("[5] - Gráfico do estoque")
+    print("[6] - Inventário por prateleira")
+    print("[7] - Relatório do dia")
+    print("[10] - Buscar produto por código ")
+    print("[11] - Atualizar dados do produto ")
+    print("[12] - Relatório geral de estoque ")
+    print("[0] - Sair")
+
+def buscar_produto(codigo):
+    for produto in produtos:
+        if produto["codigo"] == codigo:
+            return produto
+        return None
+
+# mostra os dados de um produto
+def mostrar_produto(produto):
+    print("Nome:", produto["nome"])
+    print("Quantidade:", produto["quantidade"])
+    print(f"Preço: R$ {produto['preco']:.2f}")
+
+# calcula quantidade x preço de um produto
+def calcular_subtotal(produto):
+    return produto["quantidade"] * produto["preco"]
+
+
 def listar():
     if not produtos:
         print("Nenhum produto cadastrado.")
@@ -54,23 +86,6 @@ def consultar_numero():
     print(f"Valor total no estoque: R$ {total:.2f}")
 
 
-def exibir_menu():
-    print()
-    print("============== MENU ==============")
-    print("[1] - Registrar entrada")
-    print("[2] - Registrar saída")
-    print("[3] - Vendas em sequência")
-    print("[4] - Ficha do produto")
-    print("[5] - Gráfico do estoque")
-    print("[6] - Inventário por prateleira")
-    print("[7] - Relatório do dia")
-    print("[10] - Buscar produto por código ")
-    print("[11] - Atualizar dados do produto ")
-    print("[12] - Relatório geral de estoque ")
-    print("[0] - Sair")
-
-
-    
 
 while True:
     codigo = input("Código do produto: ")
@@ -116,14 +131,8 @@ while opcao != "0":
 
     if opcao == "1":
         # Etapa 3: Validação da entrada
-        codigo = int(input("Digite o código do produto: "))
-        codigo_existe = False
-        for produto in produtos:
-            if produto["codigo"] == codigo:
-                codigo_existe = True
-                break
-
-        if codigo_existe:
+        codigo = int(input("Código do produto: "))
+        if buscar_produto(codigo) is not None:
             print("Erro: Código já cadastrado!")
         else:
             nome = input("Digite o nome do produto: ")
@@ -244,32 +253,16 @@ while opcao != "0":
             print("----------------------------------")
 
     elif opcao == "10":
-        codigo_busca = int(input("Digite o código do produto: "))
-        encontrado = None
-
-        for produto in produtos:
-            if produto["codigo"] == codigo_busca:
-                encontrado = produto
-                break
-
-        if encontrado:
-            print("Produto encontrado:")
-            print("Código:", encontrado["codigo"])
-            print("Nome:", encontrado["nome"])
-            print("Quantidade:", encontrado["quantidade"])
-            print(f"Preço: R$ {encontrado['preco']:.2f}")
-        else:
+        codigo = int(input("Código para busca: "))
+        encontrado = buscar_produto(codigo_busca)
+        if encontrado is None:
             print("Produto não encontrado.")
+        else:
+            mostrar_produto(encontrado)
             
     elif opcao == "11":
-        codigo_busca = int(input("Código do produto: "))
-        encontrado = None
-
-        for produto in produtos:
-            if produto["codigo"] == codigo_busca:
-                encontrado = produto
-                break
-
+        codigo_busca = int(input("Código para buscar: "))
+        encontrado = buscar_produto(codigo_busca)
         if encontrado is None:
             print("Produto não encontrado.")
         else:
