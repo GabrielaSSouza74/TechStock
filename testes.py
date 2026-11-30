@@ -164,3 +164,58 @@ def calcular():
 calcular()
 print("Fora", total)
 
+
+produtos = [
+    {"codigo": 101, "nome": "Teclado", "quantidade": 15, "preco": 89.90},
+    {"codigo": 102, "nome": "Mouse", "quantidade": 20, "preco": 45.50}
+]
+
+def buscar_produto(codigo):
+    for produto in produtos:
+        if produto["codigo"] == codigo:
+            return produto
+        return None
+
+
+# exemplo: opção de exclusão
+codigo = 101
+encontrado = buscar_produto(codigo)
+if encontrado is None:
+    print("Produto não encontrado")
+else:
+    produtos.remove(encontrado)
+    print("Produto removido!")
+
+print(len(produtos))
+
+
+
+pilha = []
+
+pilha.append("prato 1")
+pilha.append("prato 2")
+pilha.append("prato 3")
+print(pilha)
+
+topo = pilha.pop()
+print("Saiu:", topo)
+print(pilha)
+
+
+texto = "Olá"
+historico = []
+
+historico.append(texto)
+texto = texto + ", mundo"
+
+historico.append(texto)
+texto = texto + "!"
+
+print(texto)
+texto = historico.pop()
+print("Ctrl+z:", texto)
+texto = historico.pop()
+print("Ctrl+z:", texto)
+
+
+

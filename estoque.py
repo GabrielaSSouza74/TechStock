@@ -7,12 +7,10 @@ print("=====================================================")
 print("   TECHSTOCK - TECHPOINT")
 print("=====================================================")
 
-produtos = [
-    {"codigo": 101, "nome": "Mouse", "quantidade": 10, "preco": 25.00},
-    {"codigo": 102, "nome": "Teclado", "quantidade": 5, "preco": 80.00},
-    {"codigo": 103, "nome": "Monitor", "quantidade": 3, "preco": 500.00},
-    {"codigo": 104, "nome": "Webcam", "quantidade": 2, "preco": 120.00},
-]
+produtos = []
+historico = [] #pilha: o ultimo que entra é o primeiro que sai
+fila_reposicao = []  #fila: o primeiro que entra é o primeiro que sai
+
 
 def exibir_menu():
     print()
@@ -218,6 +216,15 @@ def relatorio_do_dia():
         media = unidades_vendidas / qtd_vendas
         print("Média de unidades por venda:", round(media, 2))
 
+def registrar_historico(produto, descricao):
+    registro = {
+        "codigo": produto["codigo"],
+        "quantidade_antes": produto["quantidade"],
+        "descricao": descricao,
+    }
+    historico.append(registro)
+
+        
 while True:
     codigo = input("Código do produto: ")
     if codigo != "":
@@ -267,6 +274,12 @@ while opcao != "0":
     elif opcao == "2":
         # Etapa 3: Validação da saída
          registrar_saida()
+         registrar_historico()
+         encontrado["quantidade"] = ler_quantidade("Nova quantidade")
+         savar_estoque()
+         print("Quantidade atualizada")
+
+         
 
     elif opcao == "3":
         # Etapa 6: Venda em sequência
